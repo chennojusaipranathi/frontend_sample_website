@@ -1,0 +1,453 @@
+/* ============================================================
+   APP SHELL — App.css
+   Root layout, page wrappers, ambient FX, global overrides
+   ============================================================ */
+
+/* ── Root mount ── */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+}
+
+/* ============================================================
+   1. AMBIENT BACKGROUND SYSTEM
+      Fixed decorative orbs behind all content
+   ============================================================ */
+#root::before,
+#root::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  will-change: transform;
+}
+
+/* Primary violet orb — top-left */
+#root::before {
+  width: min(700px, 80vw);
+  height: min(700px, 80vw);
+  top: -15%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(108,99,255,0.18) 0%, transparent 70%);
+  filter: blur(80px);
+  animation: float 8s ease-in-out infinite;
+}
+
+/* Cyan orb — bottom-right */
+#root::after {
+  width: min(600px, 70vw);
+  height: min(600px, 70vw);
+  bottom: -10%;
+  right: -10%;
+  background: radial-gradient(circle, rgba(0,212,255,0.12) 0%, transparent 70%);
+  filter: blur(80px);
+  animation: float 10s ease-in-out infinite reverse;
+}
+
+/* ============================================================
+   2. APP LAYOUT
+   ============================================================ */
+.App,
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Main content area — offset for fixed navbar */
+main,
+.main-content {
+  flex: 1;
+  padding-top: var(--navbar-height);
+  position: relative;
+  z-index: var(--z-base);
+}
+
+/* ── Page wrapper used inside each page component ── */
+.page {
+  min-height: calc(100vh - var(--navbar-height));
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Page entrance animation ── */
+.page-enter {
+  animation: fadeInUp var(--duration-slower) var(--ease-out-expo) both;
+}
+
+/* ============================================================
+   3. HERO SECTION SYSTEM
+   ============================================================ */
+.hero-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 90vh;
+  padding-block: var(--space-24);
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Radial spotlight behind hero content */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  width: 60%;
+  height: 60%;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(108,99,255,0.20) 0%,
+    rgba(0,212,255,0.10)  40%,
+    transparent           70%
+  );
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-section > * { position: relative; z-index: 1; }
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: var(--text-7xl);
+  font-weight: var(--weight-extrabold);
+  letter-spacing: var(--tracking-tighter);
+  line-height: var(--leading-tight);
+  color: var(--text-primary);
+  margin-bottom: var(--space-6);
+}
+
+.hero-subtitle {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-light);
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin-inline: auto;
+  margin-bottom: var(--space-10);
+  line-height: var(--leading-relaxed);
+}
+
+.hero-cta-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   4. SECTION SYSTEM
+   ============================================================ */
+.section-header {
+  text-align: center;
+  max-width: 680px;
+  margin-inline: auto;
+  margin-bottom: var(--space-16);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: var(--text-5xl);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  margin-bottom: var(--space-4);
+  line-height: var(--leading-snug);
+}
+
+.section-description {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+/* ============================================================
+   5. CARD SYSTEM
+   ============================================================ */
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform    var(--duration-slow) var(--ease-out-expo),
+    box-shadow   var(--duration-slow) var(--ease-out-expo),
+    background   var(--duration-slow) var(--ease-out-expo),
+    border-color var(--duration-slow) var(--ease-out-expo);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated shimmer border on hover */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--grad-card-border);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out-expo);
+  pointer-events: none;
+}
+
+/* Inner glow shine — top edge */
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  pointer-events: none;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-hover);
+  background: var(--bg-card-hover);
+  border-color: rgba(108,99,255,0.25);
+}
+.card:hover::before { opacity: 1; }
+
+/* ── Card variants ── */
+.card-sm { padding: var(--space-4); border-radius: var(--radius-lg); }
+.card-lg { padding: var(--space-12); }
+
+.card-featured {
+  background: linear-gradient(135deg, rgba(108,99,255,0.12) 0%, rgba(0,212,255,0.06) 100%);
+  border-color: rgba(108,99,255,0.30);
+  box-shadow: var(--shadow-glow), var(--shadow-card);
+}
+
+/* ============================================================
+   6. NAVBAR GLOBAL STYLES
+   ============================================================ */
+nav,
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--navbar-height);
+  z-index: var(--z-navbar);
+  background: rgba(5, 5, 15, 0.75);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--glass-border);
+  transition: background var(--duration-slow) var(--ease-out-expo),
+              box-shadow  var(--duration-slow) var(--ease-out-expo);
+}
+
+nav.scrolled,
+.navbar.scrolled {
+  background: rgba(5, 5, 15, 0.92);
+  box-shadow: 0 4px 32px rgba(0,0,0,0.5), 0 1px 0 rgba(108,99,255,0.15);
+}
+
+/* ============================================================
+   7. FOOTER GLOBAL STYLES
+   ============================================================ */
+footer,
+.footer {
+  position: relative;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--glass-border);
+  overflow: hidden;
+}
+
+footer::before,
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--clr-primary), var(--clr-secondary), transparent);
+  opacity: 0.5;
+}
+
+/* ============================================================
+   8. FORM & INPUT OVERRIDES
+   ============================================================ */
+input,
+textarea,
+select {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  padding: var(--space-3) var(--space-4);
+  transition: var(--transition-base);
+  outline: none;
+  width: 100%;
+}
+
+input::placeholder,
+textarea::placeholder { color: var(--text-muted); }
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: rgba(108,99,255,0.6);
+  box-shadow: 0 0 0 3px rgba(108,99,255,0.12);
+  background: rgba(255,255,255,0.06);
+}
+
+select option {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   9. TABLE STYLES
+   ============================================================ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+th {
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--glass-border);
+  text-align: left;
+}
+
+td {
+  padding: var(--space-4);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: var(--text-secondary);
+  transition: background var(--duration-fast) var(--ease-out-expo);
+}
+
+tr:hover td {
+  background: rgba(108,99,255,0.05);
+}
+
+/* ============================================================
+   10. IMAGE UTILITIES
+   ============================================================ */
+.img-glow {
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-glow), var(--shadow-lg);
+  transition: box-shadow var(--duration-slow) var(--ease-out-expo);
+}
+.img-glow:hover {
+  box-shadow: var(--shadow-btn-hover), var(--shadow-xl);
+}
+
+.img-glass {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--glass-border);
+  overflow: hidden;
+}
+
+/* ============================================================
+   11. LOADING / SKELETON
+   ============================================================ */
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-elevated) 25%,
+    var(--bg-overlay)  50%,
+    var(--bg-elevated) 75%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.5s linear infinite;
+  border-radius: var(--radius-md);
+}
+
+/* ============================================================
+   12. TOOLTIP
+   ============================================================ */
+[data-tooltip] {
+  position: relative;
+  cursor: default;
+}
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) scale(0.9);
+  background: var(--bg-elevated);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  font-size: var(--text-xs);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out-expo),
+              transform var(--duration-base) var(--ease-out-expo);
+  box-shadow: var(--shadow-sm);
+}
+[data-tooltip]:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* ============================================================
+   13. RESPONSIVE BREAKPOINTS
+   ============================================================ */
+
+/* ── Tablet (≤1024px) ── */
+@media (max-width: 1024px) {
+  .hero-title    { font-size: var(--text-6xl); }
+  .section-title { font-size: var(--text-4xl); }
+  .hero-section  { min-height: 75vh; }
+}
+
+/* ── Mobile (≤768px) ── */
+@media (max-width: 768px) {
+  main,
+  .main-content { padding-top: var(--navbar-height); }
+
+  .hero-section     { min-height: 65vh; padding-block: var(--space-16); text-align: left; }
+  .hero-section::before { width: 100%; height: 50%; }
+  .hero-title       { font-size: var(--text-5xl); }
+  .hero-subtitle    { font-size: var(--text-base); text-align: left; margin-inline: 0; }
+  .hero-cta-group   { justify-content: flex-start; }
+
+  .section-header   { text-align: left; margin-inline: 0; margin-bottom: var(--space-10); }
+  .section-title    { font-size: var(--text-3xl); }
+  .section-description { font-size: var(--text-base); }
+
+  .card             { padding: var(--space-5); }
+  .card-lg          { padding: var(--space-6); }
+}
+
+/* ── Small Mobile (≤480px) ── */
+@media (max-width: 480px) {
+  .hero-title  { font-size: var(--text-4xl); }
+  .btn-xl      { padding: var(--space-4) var(--space-6); font-size: var(--text-base); }
+}

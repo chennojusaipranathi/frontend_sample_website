@@ -1,0 +1,356 @@
+/* =========================
+   HOME ABOUT SECTION
+========================= */
+
+.homeAboutSection {
+  position: relative;
+  overflow: hidden;
+  padding: 8rem 1.5rem;
+  background:
+    radial-gradient(circle at top left, rgba(99, 102, 241, 0.12), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.12), transparent 30%),
+    linear-gradient(180deg, #050816 0%, #0b1120 100%);
+  isolation: isolate;
+}
+
+.homeAboutInner {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rem;
+}
+
+/* =========================
+   AMBIENT ORBS
+========================= */
+
+.ha-orb {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.22;
+  z-index: 0;
+  animation: floatOrb 10s ease-in-out infinite;
+}
+
+.ha-orb--left {
+  background: #6366f1;
+  top: -120px;
+  left: -120px;
+}
+
+.ha-orb--right {
+  background: #a855f7;
+  bottom: -120px;
+  right: -120px;
+  animation-delay: 2s;
+}
+
+@keyframes floatOrb {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.ha-header {
+  text-align: center;
+  max-width: 800px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+
+  padding: 0.75rem 1.2rem;
+  margin-bottom: 1.5rem;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+
+  color: #cbd5e1;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.03),
+    0 8px 30px rgba(0,0,0,0.25);
+}
+
+.eyebrow i {
+  color: #8b5cf6;
+}
+
+.ha-title {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  line-height: 1.08;
+  font-weight: 800;
+  color: white;
+  letter-spacing: -0.04em;
+  margin-bottom: 1.5rem;
+}
+
+.grad-text {
+  background: linear-gradient(
+    90deg,
+    #60a5fa 0%,
+    #8b5cf6 50%,
+    #ec4899 100%
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ha-title-underline {
+  width: 160px;
+  height: 5px;
+  margin: 0 auto;
+  border-radius: 999px;
+
+  background: linear-gradient(
+    90deg,
+    #60a5fa,
+    #8b5cf6,
+    #ec4899
+  );
+
+  box-shadow:
+    0 0 25px rgba(139, 92, 246, 0.6),
+    0 0 50px rgba(96, 165, 250, 0.25);
+}
+
+/* =========================
+   IMAGE SECTION
+========================= */
+
+.ha-image-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Glow behind image */
+
+.ha-img-glow {
+  position: absolute;
+  inset: auto;
+  width: 85%;
+  height: 85%;
+
+  background: radial-gradient(
+    circle,
+    rgba(139, 92, 246, 0.35),
+    transparent 70%
+  );
+
+  filter: blur(60px);
+  z-index: 0;
+}
+
+/* Main frame */
+
+.ha-img-frame {
+  position: relative;
+  overflow: hidden;
+
+  width: 100%;
+  border-radius: 32px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 25px 80px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+
+  z-index: 2;
+
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.ha-img-frame:hover {
+  transform: translateY(-8px) scale(1.01);
+
+  box-shadow:
+    0 40px 120px rgba(0,0,0,0.55),
+    0 0 50px rgba(139, 92, 246, 0.22);
+}
+
+/* Shimmer hover effect */
+
+.ha-img-frame::before {
+  content: '';
+
+  position: absolute;
+  top: 0;
+  left: -120%;
+
+  width: 60%;
+  height: 100%;
+
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.18),
+    transparent
+  );
+
+  transform: skewX(-25deg);
+  transition: 0.8s;
+  z-index: 3;
+}
+
+.ha-img-frame:hover::before {
+  left: 140%;
+}
+
+.ha-img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 32px;
+}
+
+/* =========================
+   FLOATING BADGE
+========================= */
+
+.glass {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.ha-badge {
+  position: absolute;
+  right: -20px;
+  bottom: 40px;
+
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+
+  padding: 1rem 1.4rem;
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,0.35),
+    0 0 20px rgba(139,92,246,0.2);
+
+  z-index: 5;
+}
+
+.ha-badge-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+
+  background: #10b981;
+
+  box-shadow:
+    0 0 10px #10b981,
+    0 0 20px #10b981;
+}
+
+.ha-badge-text {
+  color: white;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-size: 0.95rem;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 992px) {
+  .homeAboutSection {
+    padding: 6rem 1.2rem;
+  }
+
+  .ha-badge {
+    right: 10px;
+    bottom: 20px;
+  }
+
+  .ha-title {
+    font-size: clamp(2.2rem, 7vw, 4rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .homeAboutInner {
+    gap: 3rem;
+  }
+
+  .ha-img-frame,
+  .ha-img {
+    border-radius: 24px;
+  }
+
+  .ha-badge {
+    position: relative;
+    margin-top: 1.5rem;
+    right: auto;
+    bottom: auto;
+  }
+
+  .ha-orb {
+    width: 260px;
+    height: 260px;
+  }
+}
+
+@media (max-width: 480px) {
+  .homeAboutSection {
+    padding: 5rem 1rem;
+  }
+
+  .eyebrow {
+    font-size: 0.8rem;
+    padding: 0.65rem 1rem;
+  }
+
+  .ha-title {
+    font-size: 2.2rem;
+  }
+
+  .ha-title-underline {
+    width: 110px;
+  }
+
+  .ha-badge {
+    width: 100%;
+    justify-content: center;
+  }
+}

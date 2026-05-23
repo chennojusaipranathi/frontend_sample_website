@@ -1,0 +1,548 @@
+/* ============================================================
+   NAVBAR — Navbar.css
+   Premium glassmorphism navbar consuming global design tokens
+   ============================================================ */
+
+/* ── Base navbar shell ── */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--navbar-height, 72px);
+  z-index: var(--z-navbar, 400);
+
+  background: rgba(5, 5, 15, 0.55);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+
+  border-bottom: 1px solid transparent;
+
+  transition:
+    background      var(--duration-slow, 400ms) var(--ease-out-expo, cubic-bezier(0.16,1,0.3,1)),
+    border-color    var(--duration-slow, 400ms) var(--ease-out-expo),
+    box-shadow      var(--duration-slow, 400ms) var(--ease-out-expo);
+
+  /* prevent Bootstrap overrides */
+  padding: 0 !important;
+}
+
+/* ── Scrolled state — denser glass + shadow ── */
+.navbar--scrolled {
+  background: rgba(5, 5, 15, 0.88);
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+  box-shadow:
+    0 4px 32px rgba(0, 0, 0, 0.55),
+    0 1px 0   rgba(108, 99, 255, 0.18);
+}
+
+/* ── Animated top accent line ── */
+.navbar__accent-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent        0%,
+    rgba(108,99,255,0.7) 30%,
+    rgba(0,212,255,0.7)  60%,
+    transparent        100%
+  );
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.navbar--scrolled .navbar__accent-line { opacity: 1; }
+
+/* ── Inner layout ── */
+.navbar__inner {
+  max-width: 1400px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--space-10, 40px);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8, 32px);
+}
+
+/* ============================================================
+   LOGO
+   ============================================================ */
+.navbar__brand {
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3, 12px);
+  cursor: pointer;
+}
+
+/* Icon wrapper */
+.navbar__logo-icon {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md, 12px);
+  background: linear-gradient(135deg, rgba(108,99,255,0.25), rgba(0,212,255,0.15));
+  border: 1px solid rgba(108, 99, 255, 0.35);
+  overflow: visible;
+  transition:
+    box-shadow  var(--duration-slow) var(--ease-out-expo),
+    border-color var(--duration-slow) var(--ease-out-expo);
+}
+
+.navbar__logo-icon i {
+  font-size: 22px;
+  background: var(--grad-primary, linear-gradient(135deg, #6C63FF, #00D4FF));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  z-index: 1;
+}
+
+/* Soft glow behind icon */
+.navbar__logo-glow {
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at center, rgba(108,99,255,0.4), transparent 70%);
+  opacity: 0;
+  filter: blur(8px);
+  transition: opacity var(--duration-slow) var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.navbar__brand:hover .navbar__logo-icon {
+  border-color: rgba(108, 99, 255, 0.6);
+  box-shadow: 0 0 24px rgba(108, 99, 255, 0.35);
+}
+
+.navbar__brand:hover .navbar__logo-glow { opacity: 1; }
+
+.navbar__logo-icon--sm {
+  width: 40px;
+  height: 40px;
+}
+.navbar__logo-icon--sm i { font-size: 18px; }
+
+/* Text */
+.navbar__logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.navbar__logo-title {
+  font-family: var(--font-display, 'Syne', sans-serif);
+  font-size: var(--text-xl, 1.25rem);
+  font-weight: var(--weight-extrabold, 800);
+  letter-spacing: var(--tracking-wide, 0.04em);
+  color: var(--text-primary, #F0F0FF);
+  line-height: 1;
+}
+
+.navbar__logo-subtitle {
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: var(--weight-medium, 500);
+  letter-spacing: var(--tracking-wider, 0.08em);
+  color: var(--text-muted, #6B6B8A);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   DESKTOP NAV LINKS
+   ============================================================ */
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1, 4px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar__link-item { position: relative; }
+
+.navbar__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: var(--text-sm, 0.875rem);
+  font-weight: var(--weight-semibold, 600);
+  letter-spacing: var(--tracking-wider, 0.08em);
+  text-transform: uppercase;
+  color: var(--text-secondary, #A8A8C8);
+  text-decoration: none;
+  border-radius: var(--radius-sm, 8px);
+  transition:
+    color       var(--duration-base, 250ms) var(--ease-out-expo),
+    background  var(--duration-base, 250ms) var(--ease-out-expo);
+  white-space: nowrap;
+}
+
+.navbar__link:hover {
+  color: var(--text-primary, #F0F0FF);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Animated underline */
+.navbar__link-underline {
+  position: absolute;
+  bottom: 2px;
+  left: 12px;
+  right: 12px;
+  height: 2px;
+  border-radius: var(--radius-full, 9999px);
+  background: var(--grad-primary, linear-gradient(135deg, #6C63FF, #00D4FF));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-base, 250ms) var(--ease-out-expo);
+}
+
+.navbar__link:hover .navbar__link-underline { transform: scaleX(1); }
+
+/* Active state */
+.navbar__link--active {
+  color: var(--clr-primary-light, #8B85FF) !important;
+  background: rgba(108, 99, 255, 0.10);
+}
+
+.navbar__link--active .navbar__link-underline { transform: scaleX(1); }
+
+/* ============================================================
+   ACTION BUTTONS
+   ============================================================ */
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3, 12px);
+  flex-shrink: 0;
+}
+
+.navbar__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2, 8px);
+
+  height: 42px;
+  padding: 0 var(--space-5, 20px);
+
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: var(--text-sm, 0.875rem);
+  font-weight: var(--weight-semibold, 600);
+  letter-spacing: var(--tracking-wide, 0.04em);
+  text-transform: uppercase;
+
+  border: none;
+  border-radius: var(--radius-full, 9999px);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform    var(--duration-base) var(--ease-out-expo),
+    box-shadow   var(--duration-base) var(--ease-out-expo),
+    background   var(--duration-base) var(--ease-out-expo);
+}
+
+/* ── Login button ── */
+.navbar__btn--login {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary, #A8A8C8);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.navbar__btn--login:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--text-primary, #F0F0FF);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.navbar__btn--login i {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* ── Enquire button ── */
+.navbar__btn--enquire {
+  background: var(--grad-primary, linear-gradient(135deg, #6C63FF, #00D4FF));
+  color: #ffffff;
+  box-shadow:
+    0 4px 20px rgba(108, 99, 255, 0.45),
+    0 1px 0 rgba(255,255,255,0.15) inset;
+}
+
+.navbar__btn--enquire:hover {
+  box-shadow:
+    0 8px 32px rgba(108, 99, 255, 0.65),
+    0 0 60px  rgba(108, 99, 255, 0.20),
+    0 1px 0   rgba(255,255,255,0.15) inset;
+}
+
+/* Moving glow spot behind enquire button */
+.navbar__btn-glow {
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 30% 50%, rgba(255,255,255,0.25), transparent 60%);
+  pointer-events: none;
+  transition: transform var(--duration-slow) var(--ease-out-expo);
+}
+
+.navbar__btn--enquire:hover .navbar__btn-glow {
+  transform: translateX(20%);
+}
+
+.navbar__btn--enquire i { font-size: 11px; }
+
+/* ============================================================
+   HAMBURGER (mobile only)
+   ============================================================ */
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md, 12px);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background var(--duration-base) var(--ease-out-expo);
+}
+
+.navbar__hamburger:hover { background: rgba(255, 255, 255, 0.09); }
+
+.navbar__hamburger--open {
+  background: rgba(108, 99, 255, 0.15);
+  border-color: rgba(108, 99, 255, 0.30);
+}
+
+.hamburger-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 20px;
+}
+
+.hamburger-icon span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  border-radius: var(--radius-full);
+  background: var(--text-secondary, #A8A8C8);
+  transform-origin: center;
+}
+
+/* ============================================================
+   MOBILE OVERLAY
+   ============================================================ */
+.navbar__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: calc(var(--z-navbar, 400) - 1);
+}
+
+/* ============================================================
+   MOBILE DRAWER
+   ============================================================ */
+.navbar__drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(340px, 90vw);
+  z-index: var(--z-navbar, 400);
+
+  background: rgba(8, 8, 22, 0.96);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: -24px 0 80px rgba(0, 0, 0, 0.70);
+
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+  padding: var(--space-6, 24px);
+}
+
+/* Decorative orbs inside drawer */
+.drawer__orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(60px);
+}
+.drawer__orb--1 {
+  width: 200px;
+  height: 200px;
+  top: -60px;
+  right: -60px;
+  background: rgba(108, 99, 255, 0.20);
+}
+.drawer__orb--2 {
+  width: 180px;
+  height: 180px;
+  bottom: 40px;
+  left: -80px;
+  background: rgba(0, 212, 255, 0.12);
+}
+
+/* ── Drawer header ── */
+.drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-6, 24px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  margin-bottom: var(--space-6, 24px);
+  position: relative;
+  z-index: 1;
+}
+
+.drawer__close {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md, 12px);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: var(--text-secondary, #A8A8C8);
+  font-size: 16px;
+  cursor: pointer;
+  transition: background var(--duration-base) var(--ease-out-expo),
+              color     var(--duration-base) var(--ease-out-expo);
+}
+
+.drawer__close:hover {
+  background: rgba(255, 107, 157, 0.15);
+  border-color: rgba(255, 107, 157, 0.30);
+  color: #FF6B9D;
+}
+
+/* ── Drawer links ── */
+.drawer__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.drawer__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4, 16px) var(--space-5, 20px);
+  border-radius: var(--radius-lg, 16px);
+  font-family: var(--font-display, 'Syne', sans-serif);
+  font-size: var(--text-lg, 1.125rem);
+  font-weight: var(--weight-semibold, 600);
+  letter-spacing: var(--tracking-tight, -0.02em);
+  color: var(--text-secondary, #A8A8C8);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition:
+    background    var(--duration-base) var(--ease-out-expo),
+    color         var(--duration-base) var(--ease-out-expo),
+    border-color  var(--duration-base) var(--ease-out-expo),
+    padding-left  var(--duration-base) var(--ease-out-expo);
+}
+
+.drawer__link:hover {
+  background: rgba(108, 99, 255, 0.09);
+  color: var(--text-primary, #F0F0FF);
+  border-color: rgba(108, 99, 255, 0.18);
+  padding-left: var(--space-6, 24px);
+}
+
+.drawer__link--active {
+  background: rgba(108, 99, 255, 0.14);
+  color: var(--clr-primary-light, #8B85FF) !important;
+  border-color: rgba(108, 99, 255, 0.28);
+}
+
+.drawer__link-arrow {
+  font-size: 11px;
+  opacity: 0.4;
+  transition: opacity var(--duration-base) var(--ease-out-expo),
+              transform var(--duration-base) var(--ease-out-expo);
+}
+
+.drawer__link:hover .drawer__link-arrow,
+.drawer__link--active .drawer__link-arrow {
+  opacity: 0.8;
+  transform: translateX(3px);
+}
+
+/* ── Drawer action buttons ── */
+.drawer__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+  padding-top: var(--space-6, 24px);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  position: relative;
+  z-index: 1;
+}
+
+.drawer__btn-full {
+  width: 100%;
+  height: 52px;
+  border-radius: var(--radius-xl, 24px) !important;
+  font-size: var(--text-base, 1rem) !important;
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================ */
+
+/* ── Show hamburger, hide desktop nav ── */
+@media (max-width: 900px) {
+  .navbar__links  { display: none; }
+  .navbar__actions { display: none; }
+  .navbar__hamburger { display: flex; }
+}
+
+/* ── Tighten inner padding on smaller screens ── */
+@media (max-width: 600px) {
+  .navbar__inner { padding: 0 var(--space-4, 16px); }
+
+  .navbar__logo-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .navbar__logo-icon i { font-size: 18px; }
+
+  .navbar__logo-title    { font-size: var(--text-lg, 1.125rem); }
+  .navbar__logo-subtitle { font-size: 10px; }
+}

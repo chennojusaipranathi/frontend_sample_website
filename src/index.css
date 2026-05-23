@@ -1,0 +1,668 @@
+/* ============================================================
+   GLOBAL DESIGN SYSTEM — index.css
+   Premium Futuristic Startup UI
+   ============================================================ */
+
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap');
+
+/* ============================================================
+   1. DESIGN TOKENS — CSS Custom Properties
+   ============================================================ */
+:root {
+  /* ── Brand Colors ── */
+  --clr-primary:        #6C63FF;
+  --clr-primary-light:  #8B85FF;
+  --clr-primary-dark:   #4B44D6;
+  --clr-secondary:      #00D4FF;
+  --clr-accent:         #FF6B9D;
+  --clr-accent-warm:    #FFB347;
+
+  /* ── Background Layers ── */
+  --bg-base:            #05050F;
+  --bg-surface:         #0C0C1E;
+  --bg-elevated:        #12122A;
+  --bg-overlay:         #1A1A35;
+  --bg-card:            rgba(255, 255, 255, 0.04);
+  --bg-card-hover:      rgba(255, 255, 255, 0.07);
+
+  /* ── Text Hierarchy ── */
+  --text-primary:       #F0F0FF;
+  --text-secondary:     #A8A8C8;
+  --text-muted:         #6B6B8A;
+  --text-disabled:      #3D3D5C;
+  --text-inverse:       #05050F;
+
+  /* ── Gradients ── */
+  --grad-primary:       linear-gradient(135deg, #6C63FF 0%, #00D4FF 100%);
+  --grad-hero:          linear-gradient(135deg, #6C63FF 0%, #8B2FC9 50%, #00D4FF 100%);
+  --grad-accent:        linear-gradient(135deg, #FF6B9D 0%, #FFB347 100%);
+  --grad-surface:       linear-gradient(180deg, rgba(108,99,255,0.08) 0%, transparent 100%);
+  --grad-glow-primary:  radial-gradient(ellipse at center, rgba(108,99,255,0.25) 0%, transparent 70%);
+  --grad-glow-cyan:     radial-gradient(ellipse at center, rgba(0,212,255,0.18) 0%, transparent 70%);
+  --grad-text:          linear-gradient(135deg, #6C63FF, #00D4FF);
+  --grad-card-border:   linear-gradient(135deg, rgba(108,99,255,0.4), rgba(0,212,255,0.2), rgba(255,107,157,0.15));
+ --grad-noise:
+radial-gradient(circle at 25% 25%, rgba(255,255,255,0.03) 1px, transparent 1px),
+radial-gradient(circle at 75% 75%, rgba(255,255,255,0.02) 1px, transparent 1px);
+
+  /* ── Glassmorphism ── */
+  --glass-bg:           rgba(255, 255, 255, 0.04);
+  --glass-bg-strong:    rgba(255, 255, 255, 0.08);
+  --glass-border:       rgba(255, 255, 255, 0.10);
+  --glass-border-strong:rgba(255, 255, 255, 0.18);
+  --glass-blur:         blur(20px);
+  --glass-blur-heavy:   blur(40px);
+
+  /* ── Shadows ── */
+  --shadow-xs:          0 1px 3px rgba(0,0,0,0.4);
+  --shadow-sm:          0 4px 12px rgba(0,0,0,0.5);
+  --shadow-md:          0 8px 32px rgba(0,0,0,0.6);
+  --shadow-lg:          0 16px 64px rgba(0,0,0,0.7);
+  --shadow-xl:          0 32px 96px rgba(0,0,0,0.8);
+  --shadow-glow:        0 0 40px rgba(108,99,255,0.35), 0 0 80px rgba(108,99,255,0.15);
+  --shadow-glow-cyan:   0 0 40px rgba(0,212,255,0.25), 0 0 80px rgba(0,212,255,0.10);
+  --shadow-glow-accent: 0 0 30px rgba(255,107,157,0.30);
+  --shadow-card:        0 4px 24px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.05) inset;
+  --shadow-card-hover:  0 8px 40px rgba(0,0,0,0.6), 0 0 30px rgba(108,99,255,0.20), 0 1px 0 rgba(255,255,255,0.08) inset;
+  --shadow-btn:         0 4px 20px rgba(108,99,255,0.45);
+  --shadow-btn-hover:   0 8px 32px rgba(108,99,255,0.60), 0 0 60px rgba(108,99,255,0.20);
+
+  /* ── Border Radius ── */
+  --radius-xs:    4px;
+  --radius-sm:    8px;
+  --radius-md:    12px;
+  --radius-lg:    16px;
+  --radius-xl:    24px;
+  --radius-2xl:   32px;
+  --radius-full:  9999px;
+
+  /* ── Spacing Scale (8pt grid) ── */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+  --space-20:  80px;
+  --space-24:  96px;
+  --space-32:  128px;
+
+  /* ── Typography ── */
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  --text-xs:   clamp(0.70rem, 1.5vw, 0.75rem);
+  --text-sm:   clamp(0.82rem, 1.8vw, 0.875rem);
+  --text-base: clamp(0.95rem, 2vw,   1rem);
+  --text-lg:   clamp(1.0rem,  2.2vw, 1.125rem);
+  --text-xl:   clamp(1.1rem,  2.5vw, 1.25rem);
+  --text-2xl:  clamp(1.3rem,  3vw,   1.5rem);
+  --text-3xl:  clamp(1.6rem,  4vw,   1.875rem);
+  --text-4xl:  clamp(2.0rem,  5vw,   2.5rem);
+  --text-5xl:  clamp(2.5rem,  6vw,   3.5rem);
+  --text-6xl:  clamp(3.0rem,  8vw,   5rem);
+  --text-7xl:  clamp(3.5rem,  10vw,  6.5rem);
+
+  --weight-light:    300;
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+  --weight-extrabold:800;
+
+  --leading-tight:   1.1;
+  --leading-snug:    1.3;
+  --leading-normal:  1.6;
+  --leading-relaxed: 1.75;
+  --leading-loose:   2.0;
+
+  --tracking-tighter: -0.04em;
+  --tracking-tight:   -0.02em;
+  --tracking-normal:  0em;
+  --tracking-wide:    0.04em;
+  --tracking-wider:   0.08em;
+  --tracking-widest:  0.16em;
+
+  /* ── Transitions ── */
+  --ease-out-expo:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-expo:   cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out:    cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-spring:    cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth:    cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  --duration-fast:   150ms;
+  --duration-base:   250ms;
+  --duration-slow:   400ms;
+  --duration-slower: 600ms;
+  --duration-slowest:1000ms;
+
+  --transition-base:    all var(--duration-base) var(--ease-out-expo);
+  --transition-fast:    all var(--duration-fast) var(--ease-out-expo);
+  --transition-slow:    all var(--duration-slow) var(--ease-out-expo);
+  --transition-spring:  all var(--duration-slow) var(--ease-spring);
+
+  /* ── Z-Index Scale ── */
+  --z-base:    0;
+  --z-raised:  10;
+  --z-overlay: 100;
+  --z-modal:   200;
+  --z-toast:   300;
+  --z-navbar:  400;
+  --z-cursor:  9999;
+
+  /* ── Layout ── */
+  --container-sm:  640px;
+  --container-md:  768px;
+  --container-lg:  1024px;
+  --container-xl:  1280px;
+  --container-2xl: 1440px;
+  --navbar-height: 72px;
+}
+
+/* ============================================================
+   2. CSS RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  color: var(--text-primary);
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(108,99,255,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 60%,  rgba(0,212,255,0.08)  0%, transparent 60%),
+    radial-gradient(ellipse 50% 30% at 20% 80%,  rgba(255,107,157,0.06) 0%, transparent 60%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Typography Defaults ── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+}
+
+h1 { font-size: var(--text-6xl); font-weight: var(--weight-extrabold); letter-spacing: var(--tracking-tighter); }
+h2 { font-size: var(--text-5xl); font-weight: var(--weight-bold); }
+h3 { font-size: var(--text-4xl); }
+h4 { font-size: var(--text-3xl); font-weight: var(--weight-semibold); }
+h5 { font-size: var(--text-2xl); font-weight: var(--weight-semibold); }
+h6 { font-size: var(--text-xl);  font-weight: var(--weight-medium); }
+
+p {
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+  font-size: var(--text-base);
+}
+
+a {
+  color: var(--clr-primary-light);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+a:hover { color: var(--clr-secondary); }
+
+img, video { max-width: 100%; display: block; }
+
+ul, ol { list-style: none; }
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input, textarea, select {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+}
+
+/* ============================================================
+   3. CUSTOM SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar              { width: 6px; height: 6px; }
+::-webkit-scrollbar-track        { background: var(--bg-surface); }
+::-webkit-scrollbar-thumb        { background: linear-gradient(180deg, var(--clr-primary), var(--clr-secondary)); border-radius: var(--radius-full); }
+::-webkit-scrollbar-thumb:hover  { background: var(--clr-primary-light); }
+::-webkit-scrollbar-corner       { background: var(--bg-surface); }
+
+* { scrollbar-width: thin; scrollbar-color: var(--clr-primary) var(--bg-surface); }
+
+/* ============================================================
+   4. SELECTION
+   ============================================================ */
+::selection       { background: rgba(108,99,255,0.35); color: #fff; }
+::-moz-selection  { background: rgba(108,99,255,0.35); color: #fff; }
+
+/* ============================================================
+   5. GLASSMORPHISM UTILITIES
+   ============================================================ */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+}
+
+.glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur-heavy);
+  -webkit-backdrop-filter: var(--glass-blur-heavy);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--radius-xl);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-slow);
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--grad-card-border);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.glass-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
+  background: var(--bg-card-hover);
+}
+
+.glass-card:hover::before { opacity: 1; }
+
+/* ============================================================
+   6. GRADIENT UTILITIES
+   ============================================================ */
+.grad-text {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.grad-text-accent {
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.grad-text-hero {
+  background: var(--grad-hero);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.grad-bg         { background: var(--grad-primary); }
+.grad-bg-hero    { background: var(--grad-hero); }
+.grad-bg-accent  { background: var(--grad-accent); }
+
+/* ============================================================
+   7. BUTTON UTILITIES
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-wide);
+  border-radius: var(--radius-full);
+  padding: var(--space-3) var(--space-6);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: var(--transition-slow);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0);
+  transition: background var(--duration-base) var(--ease-out-expo);
+}
+.btn:hover::after { background: rgba(255,255,255,0.08); }
+
+.btn-primary {
+  background: var(--grad-primary);
+  color: #fff;
+  box-shadow: var(--shadow-btn);
+}
+.btn-primary:hover {
+  box-shadow: var(--shadow-btn-hover);
+  transform: translateY(-2px) scale(1.02);
+}
+.btn-primary:active { transform: translateY(0) scale(0.98); }
+
+.btn-ghost {
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+.btn-ghost:hover {
+  background: var(--glass-bg-strong);
+  border-color: rgba(108,99,255,0.5);
+  box-shadow: 0 0 20px rgba(108,99,255,0.2);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--clr-primary-light);
+  border: 1px solid var(--clr-primary);
+}
+.btn-outline:hover {
+  background: rgba(108,99,255,0.12);
+  box-shadow: 0 0 20px rgba(108,99,255,0.25);
+  transform: translateY(-2px);
+}
+
+/* ── Sizes ── */
+.btn-sm  { padding: var(--space-2) var(--space-4); font-size: var(--text-xs); }
+.btn-lg  { padding: var(--space-4) var(--space-8); font-size: var(--text-lg); }
+.btn-xl  { padding: var(--space-5) var(--space-10); font-size: var(--text-xl); }
+
+/* ============================================================
+   8. ANIMATION UTILITY CLASSES
+   ============================================================ */
+
+/* ── Keyframes ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.90); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes glowPulse {
+  0%, 100% { box-shadow: var(--shadow-glow); }
+  50%       { box-shadow: 0 0 60px rgba(108,99,255,0.55), 0 0 120px rgba(108,99,255,0.25); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+@keyframes rotateGrad {
+  from { filter: hue-rotate(0deg); }
+  to   { filter: hue-rotate(360deg); }
+}
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(108,99,255,0.3); }
+  50%       { border-color: rgba(0,212,255,0.5); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ── Animation Classes ── */
+.anim-fade-up    { animation: fadeInUp   var(--duration-slower) var(--ease-out-expo) both; }
+.anim-fade-down  { animation: fadeInDown var(--duration-slower) var(--ease-out-expo) both; }
+.anim-fade-in    { animation: fadeIn     var(--duration-slower) var(--ease-out-expo) both; }
+.anim-slide-left { animation: slideInLeft  var(--duration-slower) var(--ease-out-expo) both; }
+.anim-slide-right{ animation: slideInRight var(--duration-slower) var(--ease-out-expo) both; }
+.anim-scale-in   { animation: scaleIn    var(--duration-slower) var(--ease-spring) both; }
+.anim-float      { animation: float      3s var(--ease-in-out) infinite; }
+.anim-glow-pulse { animation: glowPulse  2.5s var(--ease-in-out) infinite; }
+
+/* ── Stagger Delays ── */
+.delay-1  { animation-delay: 100ms; }
+.delay-2  { animation-delay: 200ms; }
+.delay-3  { animation-delay: 300ms; }
+.delay-4  { animation-delay: 400ms; }
+.delay-5  { animation-delay: 500ms; }
+.delay-6  { animation-delay: 600ms; }
+.delay-8  { animation-delay: 800ms; }
+.delay-10 { animation-delay: 1000ms; }
+
+/* ── Shimmer text ── */
+.text-shimmer {
+  background: linear-gradient(
+    100deg,
+    var(--clr-primary) 20%,
+    var(--clr-secondary) 40%,
+    var(--clr-primary) 60%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ============================================================
+   9. LAYOUT UTILITIES
+   ============================================================ */
+.container {
+  width: 100%;
+  max-width: var(--container-xl);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+@media (max-width: 768px) {
+  .container { padding-inline: var(--space-4); }
+}
+
+.section {
+  padding-block: var(--space-24);
+}
+@media (max-width: 768px) {
+  .section { padding-block: var(--space-16); }
+}
+
+.section-sm { padding-block: var(--space-16); }
+.section-lg { padding-block: var(--space-32); }
+
+/* ── Flex & Grid helpers ── */
+.flex          { display: flex; }
+.flex-col      { display: flex; flex-direction: column; }
+.flex-center   { display: flex; align-items: center; justify-content: center; }
+.flex-between  { display: flex; align-items: center; justify-content: space-between; }
+.flex-wrap     { flex-wrap: wrap; }
+.gap-2   { gap: var(--space-2); }
+.gap-4   { gap: var(--space-4); }
+.gap-6   { gap: var(--space-6); }
+.gap-8   { gap: var(--space-8); }
+.gap-12  { gap: var(--space-12); }
+
+.grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-6);
+}
+
+/* ============================================================
+   10. GLOW & DECORATIVE UTILITIES
+   ============================================================ */
+.glow-primary { box-shadow: var(--shadow-glow); }
+.glow-cyan    { box-shadow: var(--shadow-glow-cyan); }
+.glow-accent  { box-shadow: var(--shadow-glow-accent); }
+
+/* Floating orb decoration */
+.orb {
+  position: absolute;
+  border-radius: var(--radius-full);
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.4;
+  animation: float 6s var(--ease-in-out) infinite;
+}
+.orb-primary  { background: var(--clr-primary); }
+.orb-cyan     { background: var(--clr-secondary); }
+.orb-accent   { background: var(--clr-accent); }
+
+/* Section label / eyebrow text */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--clr-primary-light);
+  padding: var(--space-1) var(--space-3);
+  background: rgba(108,99,255,0.12);
+  border: 1px solid rgba(108,99,255,0.25);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-4);
+}
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glass-border-strong), transparent);
+  border: none;
+  margin-block: var(--space-8);
+}
+
+/* Tag / Badge */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  transition: var(--transition-fast);
+}
+.tag:hover {
+  border-color: rgba(108,99,255,0.4);
+  color: var(--clr-primary-light);
+}
+
+/* ============================================================
+   11. FORM UTILITIES
+   ============================================================ */
+.input {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  transition: var(--transition-base);
+  outline: none;
+}
+.input::placeholder { color: var(--text-muted); }
+.input:focus {
+  border-color: rgba(108,99,255,0.6);
+  box-shadow: 0 0 0 3px rgba(108,99,255,0.12), var(--shadow-glow);
+  background: rgba(255,255,255,0.06);
+}
+
+/* ============================================================
+   12. RESPONSIVE VISIBILITY
+   ============================================================ */
+@media (max-width: 640px)  { .hide-mobile  { display: none !important; } }
+@media (min-width: 641px) and (max-width: 1024px) { .hide-tablet { display: none !important; } }
+@media (min-width: 1025px) { .hide-desktop { display: none !important; } }
+
+/* ============================================================
+   13. FOCUS / ACCESSIBILITY
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--clr-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+body {
+  overflow-x: hidden;
+  background: #050816;
+}
+
+.page-transition {
+  min-height: 100vh;
+
+  transform-style: preserve-3d;
+  perspective: 2000px;
+
+  will-change:
+    transform,
+    opacity,
+    filter;
+}

@@ -1,0 +1,561 @@
+/* ============================================================
+   ADMISSIONS — Admissions.css
+   Premium dark-glass split layout with animated date card
+   ============================================================ */
+
+/* ── Page shell ── */
+.admissions {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: var(--bg-base, #05050F);
+  overflow: hidden;
+  padding: var(--space-24, 96px) var(--space-16, 64px);
+}
+
+/* ── Ambient orbs ── */
+.adm__orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(100px);
+}
+
+.adm__orb--1 {
+  width: 650px;
+  height: 650px;
+  top: -150px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(108,99,255,0.18) 0%, transparent 70%);
+  animation: float 9s ease-in-out infinite;
+}
+
+.adm__orb--2 {
+  width: 500px;
+  height: 500px;
+  bottom: -100px;
+  right: -80px;
+  background: radial-gradient(circle, rgba(0,212,255,0.12) 0%, transparent 70%);
+  animation: float 12s ease-in-out infinite reverse;
+}
+
+.adm__orb--3 {
+  width: 360px;
+  height: 360px;
+  top: 50%;
+  right: 30%;
+  background: radial-gradient(circle, rgba(255,107,157,0.08) 0%, transparent 70%);
+  animation: float 15s ease-in-out infinite;
+}
+
+/* ── Grid overlay ── */
+.adm__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%);
+  pointer-events: none;
+}
+
+/* ── Inner two-column layout ── */
+.adm__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--space-16, 64px);
+}
+
+/* ============================================================
+   LEFT — Text Content
+   ============================================================ */
+.adm__left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6, 24px);
+}
+
+/* Eyebrow */
+.adm__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: var(--weight-semibold, 600);
+  letter-spacing: var(--tracking-widest, 0.16em);
+  text-transform: uppercase;
+  color: var(--clr-primary-light, #8B85FF);
+  padding: var(--space-2, 8px) var(--space-4, 16px);
+  background: rgba(108,99,255,0.10);
+  border: 1px solid rgba(108,99,255,0.22);
+  border-radius: var(--radius-full, 9999px);
+  width: fit-content;
+}
+
+.adm__eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--clr-primary-light, #8B85FF);
+  box-shadow: 0 0 8px var(--clr-primary, #6C63FF);
+  animation: blink 2s ease-in-out infinite;
+}
+
+/* Heading */
+.adm__heading {
+  font-family: var(--font-display, 'Syne', sans-serif);
+  font-size: clamp(2.8rem, 5.5vw, 5rem);
+  font-weight: var(--weight-extrabold, 800);
+  letter-spacing: -0.04em;
+  line-height: 1.0;
+  color: var(--text-primary, #F0F0FF);
+  margin: 0;
+}
+
+.adm__heading-grad {
+  background: var(--grad-text, linear-gradient(135deg, #6C63FF, #00D4FF));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Description */
+.adm__description {
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: var(--text-lg, 1.125rem);
+  line-height: var(--leading-relaxed, 1.75);
+  color: var(--text-secondary, #A8A8C8);
+  max-width: 540px;
+  margin: 0;
+}
+
+/* Highlight chips */
+.adm__highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3, 12px);
+}
+
+.adm__highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  padding: var(--space-2, 8px) var(--space-4, 16px);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: var(--radius-full, 9999px);
+  transition:
+    background  var(--duration-base) var(--ease-out-expo),
+    border-color var(--duration-base) var(--ease-out-expo);
+  cursor: default;
+}
+
+.adm__highlight:hover {
+  background: rgba(108,99,255,0.10);
+  border-color: rgba(108,99,255,0.25);
+}
+
+.adm__highlight-icon { font-size: 16px; }
+
+.adm__highlight-text {
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: var(--text-sm, 0.875rem);
+  font-weight: var(--weight-medium, 500);
+  color: var(--text-secondary, #A8A8C8);
+}
+
+/* Quotation */
+.adm__quote {
+  position: relative;
+  padding: var(--space-6, 24px) var(--space-6, 24px) var(--space-6, 24px) var(--space-8, 32px);
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-left: 3px solid var(--clr-primary, #6C63FF);
+  border-radius: 0 var(--radius-xl, 24px) var(--radius-xl, 24px) 0;
+  box-shadow:
+    0 4px 24px rgba(0,0,0,0.40),
+    0 0 30px rgba(108,99,255,0.08);
+  transition:
+    box-shadow var(--duration-slow) var(--ease-out-expo),
+    border-left-color var(--duration-slow) var(--ease-out-expo);
+}
+
+.adm__quote:hover {
+  box-shadow:
+    0 8px 40px rgba(0,0,0,0.50),
+    0 0 40px rgba(108,99,255,0.16);
+  border-left-color: var(--clr-secondary, #00D4FF);
+}
+
+.adm__quote-mark {
+  position: absolute;
+  top: -8px;
+  left: var(--space-4, 16px);
+  font-family: Georgia, serif;
+  font-size: 80px;
+  line-height: 1;
+  color: var(--clr-primary, #6C63FF);
+  opacity: 0.25;
+  pointer-events: none;
+  user-select: none;
+}
+
+.adm__quote p {
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: var(--text-base, 1rem);
+  font-style: italic;
+  line-height: var(--leading-relaxed, 1.75);
+  color: var(--text-secondary, #A8A8C8);
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
+.adm__quote-author {
+  margin-top: var(--space-3, 12px);
+  font-size: var(--text-sm, 0.875rem);
+  font-weight: var(--weight-medium, 500);
+  color: var(--clr-primary-light, #8B85FF);
+  letter-spacing: 0.04em;
+}
+
+/* ============================================================
+   RIGHT — Dates Glass Card
+   ============================================================ */
+.adm__right {
+  position: relative;
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-2xl, 32px);
+  padding: var(--space-8, 32px);
+  box-shadow:
+    0 24px 80px rgba(0,0,0,0.60),
+    0 1px 0 rgba(255,255,255,0.06) inset;
+  overflow: hidden;
+}
+
+/* Gradient border */
+.adm__card-border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(108,99,255,0.45) 0%,
+    rgba(0,212,255,0.20)  50%,
+    transparent           100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Corner glow */
+.adm__card-glow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  top: -80px;
+  right: -80px;
+  background: radial-gradient(circle, rgba(108,99,255,0.20) 0%, transparent 70%);
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+/* Card header */
+.adm__card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4, 16px);
+  margin-bottom: var(--space-5, 20px);
+  position: relative;
+  z-index: 1;
+}
+
+.adm__card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md, 12px);
+  background: linear-gradient(135deg, rgba(108,99,255,0.25), rgba(0,212,255,0.15));
+  border: 1px solid rgba(108,99,255,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.adm__card-icon i {
+  font-size: 20px;
+  background: var(--grad-primary, linear-gradient(135deg,#6C63FF,#00D4FF));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.adm__card-title {
+  font-family: var(--font-display, 'Syne', sans-serif);
+  font-size: var(--text-2xl, 1.5rem);
+  font-weight: var(--weight-bold, 700);
+  letter-spacing: var(--tracking-tight, -0.02em);
+  color: var(--text-primary, #F0F0FF);
+  margin: 0;
+}
+
+.adm__card-subtitle {
+  font-size: var(--text-sm, 0.875rem);
+  color: var(--text-muted, #6B6B8A);
+  margin: 2px 0 0;
+}
+
+/* Divider */
+.adm__divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  margin-block: var(--space-5, 20px);
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Date rows ── */
+.adm__dates {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+  position: relative;
+  z-index: 1;
+}
+
+.adm__date-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4, 16px);
+  padding: var(--space-4, 16px) var(--space-5, 20px);
+  border-radius: var(--radius-xl, 24px);
+  background: rgba(var(--date-rgb), 0.07);
+  border: 1px solid rgba(var(--date-rgb), 0.15);
+  transition:
+    background  var(--duration-base) var(--ease-out-expo),
+    border-color var(--duration-base) var(--ease-out-expo),
+    box-shadow  var(--duration-base) var(--ease-out-expo);
+  cursor: default;
+}
+
+.adm__date-row:hover {
+  background: rgba(var(--date-rgb), 0.12);
+  border-color: rgba(var(--date-rgb), 0.28);
+  box-shadow: 0 0 20px rgba(var(--date-rgb), 0.12);
+}
+
+/* Icon */
+.adm__date-icon {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-md, 12px);
+  background: rgba(var(--date-rgb), 0.16);
+  border: 1px solid rgba(var(--date-rgb), 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: visible;
+  cursor: pointer;
+}
+
+.adm__date-icon i {
+  font-size: 19px;
+  color: rgba(var(--date-rgb), 1);
+  position: relative;
+  z-index: 1;
+}
+
+.adm__date-icon-glow {
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(var(--date-rgb), 0.35) 0%, transparent 70%);
+  filter: blur(8px);
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.adm__date-row:hover .adm__date-icon-glow { opacity: 1; }
+
+/* Content */
+.adm__date-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.adm__date-label {
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: var(--weight-semibold, 600);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted, #6B6B8A);
+}
+
+.adm__date-value {
+  font-family: var(--font-display, 'Syne', sans-serif);
+  font-size: var(--text-base, 1rem);
+  font-weight: var(--weight-bold, 700);
+  color: var(--text-primary, #F0F0FF);
+  letter-spacing: -0.01em;
+}
+
+/* Chevron */
+.adm__date-arrow {
+  flex-shrink: 0;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity   var(--duration-base) var(--ease-out-expo),
+    transform var(--duration-base) var(--ease-out-expo);
+  color: rgba(var(--date-rgb), 0.7);
+  font-size: 11px;
+}
+
+.adm__date-row:hover .adm__date-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ── CTA area ── */
+.adm__cta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+  position: relative;
+  z-index: 1;
+}
+
+.adm__apply-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3, 12px);
+  width: 100%;
+  height: 58px;
+  border: none;
+  border-radius: var(--radius-full, 9999px);
+  background: var(--grad-primary, linear-gradient(135deg, #6C63FF 0%, #00D4FF 100%));
+  color: #ffffff;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: var(--text-base, 1rem);
+  font-weight: var(--weight-semibold, 600);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow:
+    0 8px 32px rgba(108,99,255,0.50),
+    0 1px 0 rgba(255,255,255,0.15) inset;
+  transition: box-shadow var(--duration-base) var(--ease-out-expo);
+}
+
+.adm__apply-btn:hover {
+  box-shadow:
+    0 14px 44px rgba(108,99,255,0.70),
+    0 0 70px  rgba(108,99,255,0.22),
+    0 1px 0   rgba(255,255,255,0.15) inset;
+}
+
+/* Shine sweep */
+.adm__btn-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255,255,255,0.25) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+
+.adm__apply-btn:hover .adm__btn-shine { transform: translateX(100%); }
+
+/* Seats note */
+.adm__seats-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2, 8px);
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: var(--text-sm, 0.875rem);
+  color: var(--text-muted, #6B6B8A);
+  margin: 0;
+  text-align: center;
+}
+
+.adm__seats-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f59e0b;
+  box-shadow: 0 0 6px rgba(245,158,11,0.6);
+  animation: blink 2.5s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+  .admissions { padding: var(--space-20, 80px) var(--space-8, 32px); }
+  .adm__inner { gap: var(--space-10, 40px); }
+}
+
+@media (max-width: 860px) {
+  .admissions {
+    padding: var(--space-16, 64px) var(--space-4, 16px);
+    align-items: flex-start;
+  }
+
+  .adm__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-10, 40px);
+  }
+
+  .adm__heading { font-size: clamp(2.4rem, 8vw, 3.2rem); }
+
+  .adm__description { max-width: 100%; font-size: var(--text-base, 1rem); }
+
+  .adm__right { padding: var(--space-6, 24px); }
+
+  .adm__date-row { padding: var(--space-3, 12px) var(--space-4, 16px); }
+
+  .adm__date-icon { width: 44px; height: 44px; }
+  .adm__date-icon i { font-size: 17px; }
+
+  .adm__date-value { font-size: var(--text-sm, 0.875rem); }
+}
+
+@media (max-width: 480px) {
+  .adm__highlights { gap: var(--space-2, 8px); }
+  .adm__highlight  { padding: var(--space-2, 8px) var(--space-3, 12px); }
+  .adm__apply-btn  { height: 52px; font-size: var(--text-sm, 0.875rem); }
+  .adm__card-title { font-size: var(--text-xl, 1.25rem); }
+}

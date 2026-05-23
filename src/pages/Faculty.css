@@ -1,0 +1,561 @@
+/* ============================================================
+   FACULTY PAGE — Faculty.css
+   Premium dark-glass faculty directory + AboutFaculty section
+   ============================================================ */
+
+/* ── Page shell ── */
+.facultyPage {
+  position: relative;
+  min-height: 100vh;
+  padding: var(--space-24, 96px) var(--space-16, 64px) var(--space-20, 80px);
+  background: var(--bg-base, #05050F);
+  overflow: hidden;
+}
+
+/* ── Ambient orbs ── */
+.facultyPage__orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(100px);
+}
+
+.facultyPage__orb--1 {
+  width: 600px;
+  height: 600px;
+  top: -120px;
+  right: -120px;
+  background: radial-gradient(circle, rgba(108,99,255,0.16) 0%, transparent 70%);
+  animation: float 9s ease-in-out infinite;
+}
+
+.facultyPage__orb--2 {
+  width: 500px;
+  height: 500px;
+  bottom: 5%;
+  left: -80px;
+  background: radial-gradient(circle, rgba(0,212,255,0.11) 0%, transparent 70%);
+  animation: float 12s ease-in-out infinite reverse;
+}
+
+.facultyPage__orb--3 {
+  width: 350px;
+  height: 350px;
+  top: 40%;
+  left: 40%;
+  background: radial-gradient(circle, rgba(255,107,157,0.08) 0%, transparent 70%);
+  animation: float 15s ease-in-out infinite;
+}
+
+/* ── Grid pattern ── */
+.facultyPage__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 40%, black 20%, transparent 100%);
+  pointer-events: none;
+}
+
+/* ============================================================
+   SECTION HEADER
+   ============================================================ */
+.expert {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto var(--space-16, 64px);
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4, 16px);
+}
+
+.expert__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: var(--weight-semibold, 600);
+  letter-spacing: var(--tracking-widest, 0.16em);
+  text-transform: uppercase;
+  color: var(--clr-primary-light, #8B85FF);
+  padding: var(--space-2, 8px) var(--space-4, 16px);
+  background: rgba(108,99,255,0.10);
+  border: 1px solid rgba(108,99,255,0.22);
+  border-radius: var(--radius-full, 9999px);
+}
+
+.expert__eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--clr-primary-light, #8B85FF);
+  box-shadow: 0 0 8px var(--clr-primary, #6C63FF);
+  animation: blink 2s ease-in-out infinite;
+}
+
+.expert h1 {
+  font-family: var(--font-display, 'Syne', sans-serif);
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: var(--weight-extrabold, 800);
+  letter-spacing: -0.04em;
+  line-height: 1.0;
+  color: var(--text-primary, #F0F0FF);
+  margin: 0;
+  -webkit-text-fill-color: unset; /* reset any old gradient override */
+}
+
+.expert__title-grad {
+  background: var(--grad-text, linear-gradient(135deg, #6C63FF, #00D4FF));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.expert p {
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: var(--text-lg, 1.125rem);
+  line-height: var(--leading-relaxed, 1.75);
+  color: var(--text-muted, #6B6B8A);
+  margin: 0;
+}
+
+/* ============================================================
+   FACULTY GRID
+   ============================================================ */
+.facultyCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-8, 32px);
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   FACULTY CARD
+   ============================================================ */
+.facultyCard {
+  position: relative;
+  border-radius: 28px !important;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04) !important;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  box-shadow:
+    0 4px 24px rgba(0,0,0,0.50),
+    0 1px 0 rgba(255,255,255,0.05) inset;
+  transition:
+    box-shadow var(--duration-slow, 400ms) var(--ease-out-expo, cubic-bezier(0.16,1,0.3,1)),
+    border-color var(--duration-slow, 400ms) var(--ease-out-expo);
+  cursor: default;
+}
+
+.facultyCard:hover {
+  box-shadow:
+    0 12px 48px rgba(0,0,0,0.65),
+    0 0 40px rgba(var(--fc-accent-rgb), 0.18),
+    0 1px 0 rgba(255,255,255,0.07) inset;
+  border-color: rgba(var(--fc-accent-rgb), 0.25) !important;
+}
+
+/* Gradient top accent bar */
+.facultyCard__bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--fc-accent), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-slow, 400ms) var(--ease-out-expo);
+  z-index: 3;
+}
+
+.facultyCard:hover .facultyCard__bar { transform: scaleX(1); }
+
+/* Corner glow */
+.facultyCard__glow {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  top: -70px;
+  right: -70px;
+  background: radial-gradient(
+    circle,
+    rgba(var(--fc-accent-rgb), 0.20) 0%,
+    transparent 70%
+  );
+  filter: blur(40px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out-expo);
+}
+
+.facultyCard:hover .facultyCard__glow { opacity: 1; }
+
+/* ── Image ── */
+.facultyCard__img-wrap {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+}
+
+.facultyCard__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform var(--duration-slower, 600ms) var(--ease-out-expo);
+}
+
+.facultyCard:hover .facultyCard__img { transform: scale(1.06); }
+
+/* Gradient fade over bottom of image */
+.facultyCard__img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 40%,
+    rgba(5,5,15,0.70) 85%,
+    rgba(5,5,15,0.90) 100%
+  );
+  pointer-events: none;
+}
+
+/* Role badge overlaid on image */
+.facultyCard__role-badge {
+  position: absolute;
+  bottom: var(--space-4, 16px);
+  left: var(--space-4, 16px);
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 11px;
+  font-weight: var(--weight-semibold, 600);
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--fc-accent);
+  background: rgba(var(--fc-accent-rgb), 0.14);
+  border: 1px solid rgba(var(--fc-accent-rgb), 0.28);
+  border-radius: var(--radius-full, 9999px);
+  padding: 4px 12px;
+  z-index: 2;
+}
+
+/* ── Card body ── */
+.facultyCard__body {
+  padding: var(--space-6, 24px) var(--space-6, 24px) var(--space-8, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 16px);
+}
+
+.facultyCard__meta { display: flex; flex-direction: column; gap: var(--space-1, 4px); }
+
+.facultyCard__name {
+  font-family: var(--font-display, 'Syne', sans-serif);
+  font-size: var(--text-xl, 1.25rem);
+  font-weight: var(--weight-bold, 700);
+  letter-spacing: var(--tracking-tight, -0.02em);
+  color: var(--text-primary, #F0F0FF);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.facultyCard__university {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1, 4px);
+  font-size: var(--text-sm, 0.875rem);
+  color: var(--text-muted, #6B6B8A);
+  margin: 0;
+}
+
+.facultyCard__university svg { flex-shrink: 0; color: var(--fc-accent); }
+
+.facultyCard__bio {
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: var(--text-sm, 0.875rem);
+  line-height: var(--leading-relaxed, 1.75);
+  color: var(--text-secondary, #A8A8C8);
+  margin: 0;
+}
+
+/* Expertise tags */
+.facultyCard__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+}
+
+.facultyCard__tag {
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 11px;
+  font-weight: var(--weight-medium, 500);
+  letter-spacing: 0.06em;
+  padding: 4px 12px;
+  border-radius: var(--radius-full, 9999px);
+  background: rgba(var(--fc-accent-rgb), 0.10);
+  border: 1px solid rgba(var(--fc-accent-rgb), 0.22);
+  color: var(--fc-accent);
+  transition:
+    background var(--duration-fast) var(--ease-out-expo),
+    box-shadow  var(--duration-fast) var(--ease-out-expo);
+}
+
+.facultyCard__tag:hover {
+  background: rgba(var(--fc-accent-rgb), 0.18);
+  box-shadow: 0 0 10px rgba(var(--fc-accent-rgb), 0.25);
+}
+
+/* View Profile button */
+.facultyCard__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  position: relative;
+  overflow: hidden;
+  height: 46px;
+  padding: 0 var(--space-6, 24px);
+  border-radius: var(--radius-full, 9999px);
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: var(--text-sm, 0.875rem);
+  font-weight: var(--weight-semibold, 600);
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  color: #ffffff;
+  background: linear-gradient(
+    135deg,
+    var(--fc-accent) 0%,
+    rgba(var(--fc-accent-rgb), 0.65) 100%
+  );
+  box-shadow:
+    0 4px 20px rgba(var(--fc-accent-rgb), 0.40),
+    0 1px 0 rgba(255,255,255,0.12) inset;
+  transition:
+    box-shadow var(--duration-base) var(--ease-out-expo),
+    transform  var(--duration-base) var(--ease-out-expo);
+  align-self: flex-start;
+  margin-top: var(--space-2, 8px);
+}
+
+.facultyCard__btn:hover {
+  box-shadow:
+    0 8px 32px rgba(var(--fc-accent-rgb), 0.60),
+    0 0 50px rgba(var(--fc-accent-rgb), 0.18),
+    0 1px 0 rgba(255,255,255,0.12) inset;
+  transform: translateY(-2px);
+  color: #ffffff;
+}
+
+.facultyCard__btn-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255,255,255,0.22) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+  pointer-events: none;
+}
+
+.facultyCard__btn:hover .facultyCard__btn-shine { transform: translateX(100%); }
+
+/* ============================================================
+   ABOUT FACULTY / AUTHOR SECTION
+   (overrides old light-mode .aboutAuthor styles to match dark theme)
+   ============================================================ */
+.aboutAuthor {
+  margin-top: var(--space-20, 80px);
+  padding: var(--space-12, 48px);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius-2xl, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8, 32px);
+  box-shadow: 0 16px 64px rgba(0, 0, 0, 0.55);
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin-inline: auto;
+  margin-top: var(--space-20, 80px);
+}
+
+/* Gradient border on about section */
+.aboutAuthor::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(108,99,255,0.35),
+    rgba(0,212,255,0.15),
+    transparent
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Author image card */
+.imageDiv {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: var(--space-8, 32px) var(--space-6, 24px);
+  border-radius: var(--radius-xl, 24px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.40);
+}
+
+.imageDiv img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid transparent;
+  background: linear-gradient(var(--bg-elevated, #12122A), var(--bg-elevated, #12122A)) padding-box,
+              var(--grad-primary, linear-gradient(135deg,#6C63FF,#00D4FF)) border-box;
+  margin-bottom: var(--space-4, 16px);
+  box-shadow: 0 0 32px rgba(108,99,255,0.35);
+}
+
+.imageDiv h1 {
+  font-family: var(--font-display, 'Syne', sans-serif);
+  font-size: var(--text-2xl, 1.5rem);
+  font-weight: var(--weight-bold, 700);
+  color: var(--text-primary, #F0F0FF);
+  margin: var(--space-2, 8px) 0;
+  -webkit-text-fill-color: unset;
+}
+
+.imageDiv h3 {
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: var(--text-base, 1rem);
+  font-weight: var(--weight-medium, 500);
+  color: var(--clr-primary-light, #8B85FF);
+  margin-bottom: var(--space-2, 8px);
+}
+
+.imageDiv p {
+  font-size: var(--text-sm, 0.875rem);
+  color: var(--text-muted, #6B6B8A);
+}
+
+/* Details + More rows */
+.details,
+.more {
+  display: flex;
+  gap: var(--space-5, 20px);
+  flex-wrap: wrap;
+}
+
+.bio,
+.academic,
+.selected,
+.key {
+  flex: 1;
+  min-width: 280px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: var(--space-5, 20px) var(--space-6, 24px);
+  border-radius: var(--radius-xl, 24px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.30);
+}
+
+.bio h4,
+.academic h4,
+.selected h4,
+.key h4 {
+  font-family: var(--font-display, 'Syne', sans-serif);
+  font-size: var(--text-base, 1rem);
+  font-weight: var(--weight-semibold, 600);
+  color: var(--text-primary, #F0F0FF);
+  margin-bottom: var(--space-3, 12px);
+  border-left: 3px solid var(--clr-primary, #6C63FF);
+  padding-left: var(--space-3, 12px);
+}
+
+.bio p,
+.academic p,
+.selected p {
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  color: var(--text-secondary, #A8A8C8);
+  line-height: var(--leading-relaxed, 1.75);
+  font-size: var(--text-sm, 0.875rem);
+}
+
+/* Expertise tags in key section */
+.key div {
+  display: inline-block;
+  background: rgba(108,99,255,0.12);
+  color: var(--clr-primary-light, #8B85FF);
+  border: 1px solid rgba(108,99,255,0.22);
+  padding: var(--space-1, 4px) var(--space-3, 12px);
+  margin: var(--space-1, 4px);
+  border-radius: var(--radius-full, 9999px);
+  font-size: 12px;
+  font-weight: var(--weight-medium, 500);
+  transition: background var(--duration-fast) var(--ease-out-expo);
+}
+
+.key div:hover {
+  background: rgba(108,99,255,0.22);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+  .facultyPage { padding: var(--space-20, 80px) var(--space-8, 32px); }
+}
+
+@media (max-width: 768px) {
+  .facultyPage { padding: var(--space-16, 64px) var(--space-4, 16px); }
+
+  .expert h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
+  .expert p  { font-size: var(--text-base, 1rem); }
+
+  .facultyCards {
+    grid-template-columns: 1fr;
+    gap: var(--space-5, 20px);
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  .facultyCard__img-wrap { height: 240px; }
+
+  .aboutAuthor {
+    padding: var(--space-6, 24px);
+    margin-top: var(--space-12, 48px);
+  }
+
+  .details, .more { flex-direction: column; gap: var(--space-4, 16px); }
+
+  .bio, .academic, .selected, .key { min-width: 100%; }
+
+  .imageDiv img { width: 120px; height: 120px; }
+  .imageDiv h1  { font-size: var(--text-xl, 1.25rem); }
+}
+
+@media (max-width: 480px) {
+  .facultyCards { max-width: 100%; }
+  .facultyCard__btn { width: 100%; justify-content: center; }
+}
